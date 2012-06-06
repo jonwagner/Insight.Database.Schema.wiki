@@ -1,1 +1,26 @@
-Welcome to the Insight.Database.Schema wiki!
+# Insight.Database.Schema #
+
+Insight.Database.Schema is a simple schema management tool for .NET projects to use with SQL Server. 
+
+It uses the SQL Server Management Objects (SQL-SMO) to automatically detect changes in your database schema and apply the appropriate changes. Developers can write their SQL code in SQL, and use the engine to automatically deploy the changes. This works great in team environments where multiple people are editing the schema at the same time. You don't have to worry about diffs or upgrades. Insight.Database.Schema handles (most of) the changes automatically.
+
+v1.0.56 is in [NuGet](http://nuget.org/packages/Insight.Database.Schema)!
+
+Follow [@jonwagnerdotcom](http://twitter.com/#!jonwagnerdotcom) for latest updates on this library or [code.jonwagner.com](http://code.jonwagner.com) for more detailed writeups.
+
+BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://github.com/jonwagner/Insight.Database).
+
+## Getting Started ##
+
+* [[Installing Insight]]
+* [[Loading a SQL Schema]]
+* [[Dealing with Scripted SQL]]
+* [[Installing a Schema]]
+* [[Logging the Results]]
+* [[Upgrading a Schema]]
+* [[Tricky Upgrades]]
+* [[Insight.Database.Schema v EF Code Migrations]]
+
+## Advanced & Other Stuff ##
+* [[How It Works]]
+* [[Supported Schema Objects]]
