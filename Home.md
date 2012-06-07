@@ -22,5 +22,8 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Insight.Database.Schema v EF Code Migrations]]
 
 ## Advanced & Other Stuff ##
-* [[How It Works]]
 * [[Supported Schema Objects]]
+* [[Special Schema Object Tags]]
+* [[Importing an Existing Database]]
+* [[RebuildMode]]
+* [[Test Runs]]
