@@ -24,7 +24,7 @@ So assume you have Beer.sql:
 	CREATE PROC InsertBeer (@Name [varchar](128)) AS 
 		INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
 	GO
-	CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128)
+	CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))
 	GO
 
 Then to load that SQL into your collection, you just need:
