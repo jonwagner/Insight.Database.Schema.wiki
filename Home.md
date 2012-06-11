@@ -22,6 +22,10 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Design Goals]]
 * [[Insight.Database.Schema v EF Code Migrations]]
 
+## Revision History ##
+* [[Change Log]]
+* [[TODO]]
+
 ## Advanced & Other Stuff ##
 * [[Supported Schema Objects]]
 * [[Special Schema Object Tags]]
@@ -29,4 +33,3 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[RebuildMode]]
 * [[Test Runs]]
 * [[ConvertingTable Event]]
-

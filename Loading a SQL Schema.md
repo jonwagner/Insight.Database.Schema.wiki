@@ -44,3 +44,9 @@ Then you can load Beer.sql (and any other *.sql Embedded Resources) with a singl
 	schema.Load(System.Reflection.Assembly.GetExecutingAssembly());
 
 Now you have a SchemaObjectCollection of Schema Objects.
+
+There is also an option to filter the embedded resources:
+
+	schema.Load(
+		System.Reflection.Assembly.GetExecutingAssembly(), 
+		resourceName => resourceName.StartsWith("MyProject.Schema1"));
