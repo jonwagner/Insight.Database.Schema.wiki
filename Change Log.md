@@ -1,5 +1,10 @@
 # Change Log #
 
+## v1.1.2 ##
+
+* Fixes for [[AutoProcs]].
+* Allow override of singular for form [[AutoProcs]].
+
 ## v1.1.1 ##
 
 * Added support for [[AutoProcs]].

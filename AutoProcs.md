@@ -38,9 +38,9 @@ Note that these need to be in separate GO sections.
 
 If you don't like the names that Insight generates, you can specify the names manually:
 
-	AUTOPROC Select Beer Beer_SelectOne
+	AUTOPROC Select Beer Name=Beer_SelectOne
 	GO
-	AUTOPROC Insert Beer Beer_Insert
+	AUTOPROC Insert Beer Name=Beer_Insert
 	GO
 
 You can also use templates for names. This is handy if you want to rename all of the procedures.
@@ -51,8 +51,15 @@ You can also use templates for names. This is handy if you want to rename all of
 
 So to rename all of the Beer procs to Beer_Select, Beer_Insert, etc.:
 
-	AUTOPROC All Beer {1}_{0}
+	AUTOPROC All Beer Name={1}_{0}
 	GO
+
+## Overriding the Singular Form ##
+If the AutoProc guesses the singular form of your table wrong, you can override that:
+
+	AUTOPROC All Foo Single=Fo
+
+Yes, the singular form of 'Foo' is 'Fo'.
 
 ## More AutoProcs ##
 
