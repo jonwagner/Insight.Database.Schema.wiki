@@ -19,9 +19,18 @@ Currently Insight will generate the following procedures for you. Let's assume y
 	SelectUser - takes the primary key(s) as input and returns a match
 	InsertUser - inserts a single record and returns any identity or computed columns
 	UpdateUser - uses the primary key(s) to update all of the non-readonly columns of a given record
+	UpsertUser - inserts or updates a single record and returns any identity or computed columns
 	DeleteUser - deletes a record matching the primary key(s)
+	SelectUsers - selects all records given a list of keys
+	InsertUsers - inserts a batch of records and returns any identity or computed columns
+	UpdateUsers - updates a batch of records
+	UpsertUsers - inserts or updates a batch of records and returns any identity or computed columns
+	DeleteUsers - deletes all records given a list of keys
+	UserIdTable - the User-Defined table type used for SelectPlural and DeletePlural
+	UserTable - the User-Defined table type used for InsertPlural, UpdatePlural and UpsertPlural
+	Find - returns all records matching a set of criteria. See [[AutoProc Find]].
 
-Note that when naming procedures Insight changes the table name from plural to singular form (Users -> User).
+Note that when naming procedures Insight changes the table name from plural to singular form (Users -> User) or singular to plural form (User -> Users), depending on whether the operation acts upon one or multiple records.
 
 ## Generating Some, but not Other AutoProcs ##
 
@@ -54,6 +63,8 @@ So to rename all of the Beer procs to Beer_Select, Beer_Insert, etc.:
 	AUTOPROC All Beer Name={1}_{0}
 	GO
 
+Note that if you get wishy-washy on the names, Insight might forget to drop the procs with old names. We'll work on that if people come across it.
+
 ## Overriding the Singular Form ##
 If the AutoProc guesses the singular form of your table wrong, you can override that:
 
@@ -61,6 +72,19 @@ If the AutoProc guesses the singular form of your table wrong, you can override 
 
 Yes, the singular form of 'Foo' is 'Fo'.
 
-## More AutoProcs ##
+## Overriding the Plural Form ##
+If the AutoProc guesses the plural form of your table wrong, you can override that:
 
-We'd like to add more types of AutoProcs over time. Send suggestions. Perhaps we can add Select by ID List, Merge Multiple, etc.
+	AUTOPROC All Foo Plural=Fot
+
+Yes, the plural form of 'Foo' is 'Fot'.
+
+## Execute as Owner ##
+Some of the AutoProcs (e.g. Find) use dynamic SQL to execute the commands. Your security model may require that these procs execute as the owner of the procedure. If you want to enable that, use the ExecuteAsOwner=true option
+
+	AUTOPROC All [Beer] ExecuteAsOwner=true
+
+## Official Syntax for AutoProcs ##
+If you use multiple options, they must be in the following order:
+
+	AUTOPROC [TypeEnum] [TableName] [Name=name] [Single=name] [Plural=name] [ExecuteAsOwner=true]
