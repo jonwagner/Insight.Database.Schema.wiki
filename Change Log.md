@@ -1,5 +1,8 @@
 # Change Log #
 
+## v1.1.4 ##
+* Fixed different GO split problem.
+
 ## v1.1.3 ##
 
 * NEW [[AutoProcs]]: Upsert, SelectPlural, InsertPlural, UpdatePlural, UpsertPlural, DeletePlural, Find
