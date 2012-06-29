@@ -1,6 +1,11 @@
 # Change Log #
 
+## v1.1.5 ##
+
+* Fixed Upsert AutoProc when there are no identity columns.
+
 ## v1.1.4 ##
+
 * Fixed different GO split problem.
 
 ## v1.1.3 ##
