@@ -1,5 +1,10 @@
 # Change Log #
 
+## v1.1.7 ##
+
+* Installer no longer uses master database unless creating/dropping database.
+
+## v1.1.6 ## 
 ## v1.1.5 ##
 
 * Fixed Upsert AutoProc when there are no identity columns.
