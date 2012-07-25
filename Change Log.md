@@ -1,5 +1,9 @@
 # Change Log #
 
+## v1.1.8 ##
+
+* Found some cases where SQL SMO still changes the database connection back to master. (Fixed).
+
 ## v1.1.7 ##
 
 * Installer no longer uses master database unless creating/dropping database.
