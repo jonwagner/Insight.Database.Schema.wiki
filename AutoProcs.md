@@ -1,6 +1,10 @@
 # AutoProcs #
 
-One of the excuses for not writing SQL is that the standard operations are so mundane to write. So Insight writes them for you. AutoProcs are special scripts that the schema engine uses to automatically generate standard stored procedures for you. You can put them in your SQL scripts just like any other script.
+One of the excuses for not writing SQL is that the standard operations are so mundane to write. 
+So Insight writes them for you. 
+AutoProcs are special scripts that the schema engine uses to automatically generate standard stored procedures for you. 
+You can put them in your SQL scripts just like any other script.
+When your table changes or the primary key changes, the AutoProcs are automatically regnerated so you don't have to maintain them.
 
 In its simplest form:
 

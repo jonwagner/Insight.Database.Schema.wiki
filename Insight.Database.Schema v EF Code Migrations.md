@@ -28,7 +28,7 @@ ECFM: you can the migrator to run back to old versions.
 
 ## Diffs ##
 
-Insight: doesn't generate diffs. (Want it to? Add an Issue on github.)
+Insight: use the ScriptChanges method.
 
 ECFM: you can run the migrator with source and target versions and output a script.
 

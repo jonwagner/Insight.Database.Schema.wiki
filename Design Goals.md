@@ -21,4 +21,4 @@ If we tried to, it would be impossible for developers to use easily. So there ar
 
 ## Coding Style ##
 
-Unfortunately, this code is a little bit older than Insight.Database, and has a lot more dependencies on SQL Server, so the internal code is not as clean. But it has been effectively running upgrades since 2003, so it's pretty reliable.
+The code has been significantly cleaned up from v1.0, but it's not yet ready for StyleCop. It does pass our FxCop tests.

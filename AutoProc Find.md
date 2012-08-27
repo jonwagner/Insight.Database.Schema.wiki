@@ -1,6 +1,10 @@
 # AutoProc Find #
 
-The AutoProc Find procedure is quite handy. It lets you match on any number of columns, take the top records, and sort (by up to two columns)
+The AutoProc Find procedure is quite handy. It lets you match on any number of columns, take the top records, and sort (by up to two columns).
+You could write this yourself, but then you would have to write a lot of code to filter on each column in your table. 
+And when your table changes, you'd have to update your procedures.
+
+So just let Insight handle it for you. It will automatically regenerate the procedure if your table or primary key changes.
 
 ## General Parameters ##
 
@@ -19,9 +23,6 @@ Find supports the following operators:
 * LIKE
 * IS NULL, IS NOT NULL (the parameter value is then ignored)
 
-## TOP ##
-You can take the top records by passing in the @Top parameter.
-
 ## Sorting ##
 Use the OrderBy and ThenBy parameters to order your result set.
 
@@ -32,4 +33,14 @@ Notes:
 * The column name must be enclosed in square brackets.
 * You can sort descending by adding [DESC].
 * ThenBy is ignored unless OrderBy is specified.
+
+## TOP ##
+You can take the top records by passing in the @Top parameter.
+
+	EXEC FindBeer @Top=5, @Name='%IPA%', @NameOperator='LIKE'
+
+## Skipping/Paging ##
+If you are SQL Server 2012, You can skip records and implement paging really easily:
+
+	EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE'
 

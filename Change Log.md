@@ -1,5 +1,26 @@
 # Change Log #
 
+## v2.0.2 ##
+
+* Removed ConvertingTableEventArgs, since that was no longer being used.
+
+## v2.0.1 - Complete Rewrite ##
+
+* The SchemaInstaller API has changed slightly. You should have no trouble converting.
+	* SchemaInstaller now takes a SqlConnection as a parameter instead of a connection string. This allows you to manage the lifetime of the connection.
+	* CreateDatabase and DropDatabase are now static methods on SchemaInstaller.
+	* RebuildMode has been removed. The dependency engine works better so it shouldn't be needed.
+* [[AutoProc Find]] now supports skip on SQL Server 2012.
+* Added a better SchemaInstaller.ScriptChanges method.
+* Compatibility with SQL Azure, so you can deploy to the cloud.
+* No dependency on SQL-SMO - SMO didn't play nicely with SQL Azure.
+* Better dependency detection - when you modify something, it makes the minimum set of changes to the database.
+* Column-level table updates - now columns can be added, removed, or modified without copying the entire data table.
+* Exceptions are now thrown when an unexpected dependency issue is detected.
+	* When trying to drop an object that isn't there.
+	* When objects are missing after an install is completed.
+* Now ships with a dependency on Insight.Database v1.2.9 or later.
+
 ## v1.1.8 ##
 
 * Found some cases where SQL SMO still changes the database connection back to master. (Fixed).

@@ -4,9 +4,6 @@ If you are writing a setup program (and you probably are), you might want to log
 
 * CreatingObject
 * CreatedObject
-* UpdatingTable
-* ConvertingTable
-* UpdatedTable
 * DroppingObject
 
 ## Logging the Output ##
@@ -18,5 +15,3 @@ The easiest way to log the output is to create a SchemaEventConsoleLogger and at
 If you want to log to something else, derive a class from SchemaEventLogger and override the `LogSchemaChange` method.
 
 You can also subscribe to specific events on the SchemaInstaller and handle them individually.
-
-

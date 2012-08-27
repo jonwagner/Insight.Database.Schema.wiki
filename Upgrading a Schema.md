@@ -4,7 +4,7 @@ Upgrading a schema is pretty simple:
 
 1. Update your SQL.
 1. Run SchemaInstaller.Install with your new SchemaObject collection.
-1. Insight will take care of the rest (almost)
+1. Insight will take care of the rest!
 
 ## How It Works - the Schema Registry ##
 
@@ -20,5 +20,5 @@ When the upgrade process runs, Insight will:
 1. Delete any objects no longer in use.
 1. Script dependencies for objects that have changed.
 1. Update objects that have changed.
-* If a table has changed, Insight will create a new table and copy the data to the new table. See [[Tricky Upgrades]] for more information.
+* If a table has changed, Insight will add/drop/change any columns that are different, as well as any constraints.
 1. Create new objects.
