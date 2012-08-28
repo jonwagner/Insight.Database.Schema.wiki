@@ -3,6 +3,7 @@
 ## v2.0.2 ##
 
 * Removed ConvertingTableEventArgs, since that was no longer being used.
+* Switched from System.Transactions.TransactionScope to SQL Server transactions, since TransactionScope doesn't always roll back schema changes properly.
 
 ## v2.0.1 - Complete Rewrite ##
 
