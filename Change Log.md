@@ -4,6 +4,7 @@
 
 * Removed ConvertingTableEventArgs, since that was no longer being used.
 * Switched from System.Transactions.TransactionScope to SQL Server transactions, since TransactionScope doesn't always roll back schema changes properly.
+* Fixed adding non-null columns with inline defaults.
 
 ## v2.0.1 - Complete Rewrite ##
 
