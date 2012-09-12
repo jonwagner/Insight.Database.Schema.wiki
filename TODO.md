@@ -15,4 +15,5 @@ A list of things that we want to do with Insight.Database.Schema.
 	- Contract
 	- Login
 	- Schema
+	- User Defined Type
 	 
