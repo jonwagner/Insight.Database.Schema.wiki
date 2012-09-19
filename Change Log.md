@@ -1,11 +1,15 @@
 # Change Log #
 
+## v2.0.4 ##
+
+* SchemaInstaller constructor now throws an exception when MARS is enabled on the connection.
+
 ## v2.0.3 ##
 
 * SchemaInstaller will now attempt to repair a missing or corrupt registry if it can handle the dependencies on the objects.
 	* You can install a schema over an existing database and it will generally handle it.
 	* If you corrupt your registry, you can install over it and it will generally handle it.
-* Added SchemaInstaller.IgnoreMissingObjects - setting this will tell the SchemaInstaller to not throw an exception when trying to drop a non-existing object. Normally, it throws an exception to help detect issues with dependencies.
+* Added SchemaInstaller.AllowRepair - setting this will tell the SchemaInstaller to not throw an exception when trying to drop a non-existing object and to be more forgiving when repairing a database. Normally, it throws an exception to help detect issues with dependencies.
 * Fixed some string comparison issues that caused changes to fail when you change the case of a column or object.
 
 ## v2.0.2 ##
