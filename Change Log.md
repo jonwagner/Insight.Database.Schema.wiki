@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.5 ##
+
+* Fixed autoprocs for float and real types.
+
 ## v2.0.4 ##
 
 * SchemaInstaller constructor now throws an exception when MARS is enabled on the connection.
