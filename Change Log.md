@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.5 (unreleased) ##
+
+* Now throws an InvalidOperationException when you try to AutoProc a table without a primary key.
+
 ## v2.0.4 ##
 
 * Fixed autoprocs for float and real types.
