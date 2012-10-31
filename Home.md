@@ -22,6 +22,7 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Tricky Upgrades]]
 * [[Design Goals]]
 * [[Insight.Database.Schema v EF Code Migrations]]
+* [[Insight Installer]] Command-line tool
 
 ## Revision History ##
 * [[Change Log]]

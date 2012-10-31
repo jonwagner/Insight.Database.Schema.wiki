@@ -1,5 +1,10 @@
 # Change Log #
 
+## v2.0.5 ##
+
+* Added a command-line installer tool [[InsightInstaller]] in the nuget package\tools folder.
+* Now throws an InvalidOperationException when you try to AutoProc a table without a primary key.
+
 ## v2.0.4 ##
 
 * Fixed autoprocs for float and real types.
