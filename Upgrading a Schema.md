@@ -22,3 +22,17 @@ When the upgrade process runs, Insight will:
 1. Update objects that have changed.
 * If a table has changed, Insight will add/drop/change any columns that are different, as well as any constraints.
 1. Create new objects.
+
+## IMPORTANT NOTE: Adding Columns
+
+When you add a column to your table, Insight uses the "ALTER TABLE ADD column" command to add the column to the table. SQL Server puts the column at the end of the table. So in production, your column order **may not** match the order defined in your schema.
+
+So if you do a SELECT *, the columns may not be in the order you expect. This is generally ok if you are sending the data to an ORM, but don't assume that your columns are in the same order for INSERTs, etc.
+
+For example, this is probably bad:
+
+	INSERT INTO Foo SELECT * FROM Goo
+
+You should always use a column list for this:
+
+	INSERT INTO Foo (Col1, Col2) SELECT Col1, Col2 FROM Goo
