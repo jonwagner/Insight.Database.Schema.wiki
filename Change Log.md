@@ -1,5 +1,11 @@
 # Change Log #
 
+## v2.0.6 ##
+
+* Fixed autoproc column size error with unicode strings.
+* Fixed permission dependency handling for autoprocs.
+* Fixed an issue when repairing a clustered index on SQL Azure.
+
 ## v2.0.5 ##
 
 * Added a command-line installer tool [[InsightInstaller]] in the nuget package\tools folder.
