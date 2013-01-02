@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.7 / v2.0.8 ##
+
+* Removed dependency on Insight.Database by using some quick database code.
+
 ## v2.0.6 ##
 
 * Fixed autoproc column size error with unicode strings.
