@@ -32,4 +32,5 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Supported Schema Objects]]
 * [[Special Schema Object Tags]]
 * [[Importing an Existing Database]]
+* [[Schema Groups]]
 * [[Test Runs]]
