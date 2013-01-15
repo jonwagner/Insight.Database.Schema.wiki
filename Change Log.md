@@ -1,5 +1,13 @@
 # Change Log #
 
+## v2.0.10 ##
+
+* Fixed Regex performance issue on 64-bit systems.
+
+## v2.0.9 ##
+
+* Fixed issue #4 - trailing whitespace/comments were flagged as invalid SQL.
+
 ## v2.0.7 / v2.0.8 ##
 
 * Removed dependency on Insight.Database by using some quick database code.
