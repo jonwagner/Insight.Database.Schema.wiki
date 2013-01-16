@@ -3,6 +3,7 @@
 ## v2.0.10 ##
 
 * Fixed Regex performance issue on 64-bit systems.
+* Fixed dropping a column with an inline default.
 
 ## v2.0.9 ##
 
