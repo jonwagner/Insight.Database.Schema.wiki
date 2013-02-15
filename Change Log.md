@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.11 ##
+
+* Added SchemaInstaller.CommandTimeout for those times your upgrades take a while.
+
 ## v2.0.10 ##
 
 * Fixed Regex performance issue on 64-bit systems.

@@ -50,3 +50,10 @@ That way you can have two different projects/executables in the same database, a
 You can also install other objects into the database that aren't registered with Insight. Insight will respect them and attempt to maintain them. 
 For example, your ops team may add some stored procedures for monitoring or copying data. Insight will not add or remove them. 
 If you touch one of the dependencies, Insight will automatically script the dependency and keep the stored procedure around.
+
+## Long Upgrades ##
+
+If your upgrade takes a while, you may want to increase the CommandTimeout on the SchemaInstaller. It defaults to 30 seconds per command, but yours may take longer:
+
+	SchemaInstaller installer = new SchemaInstaller(connection);
+	installer.CommandTimeout = 60 * 60	// 1 hour = 60 minutes * 60 seconds
