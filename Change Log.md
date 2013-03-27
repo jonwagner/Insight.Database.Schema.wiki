@@ -1,5 +1,13 @@
 # Change Log #
 
+## v2.0.13 ##
+
+* InsightInstaller.exe now returns an exit code of 0 for success and 1 for error.
+
+## v2.0.12 ##
+
+* Fixed bug with adding nullable columns to an existing table.
+
 ## v2.0.11 ##
 
 * Added SchemaInstaller.CommandTimeout for those times your upgrades take a while.
