@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.14 ##
+
+* Fixes for installing SQL schemas and granting permissions on TYPE:: prefixed objects.
+
 ## v2.0.13 ##
 
 * InsightInstaller.exe now returns an exit code of 0 for success and 1 for error.
