@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.15 ##
+
+* Fixed adding multiple permissions in a single GRANT statement.
+
 ## v2.0.14 ##
 
 * Fixes for installing SQL schemas and granting permissions on TYPE:: prefixed objects.
