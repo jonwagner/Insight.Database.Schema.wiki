@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.0.16 ##
+
+* Fixed regex hang when parsing certain GRANT statements.
+
 ## v2.0.15 ##
 
 * Fixed adding multiple permissions in a single GRANT statement.
