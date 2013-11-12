@@ -9,7 +9,7 @@ Insight supports installing most types of SQL objects. It groups a set of SQL ob
 The first thing you need to do is to create a SchemaObjectCollection. While you are there, add some SQL to it.
 
 	SchemaObjectCollection schema = new SchemaObjectCollection();
-	schema.Add("CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128)");
+	schema.Add("CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))");
 	schema.Add(@"
 		CREATE PROC InsertBeer (@Name [varchar](128)) AS 
 			INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
