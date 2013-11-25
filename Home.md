@@ -27,6 +27,7 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 ## Tutorials ##
 
 * [Code with Me: Episode 1: Solution Setup and Database Version Control (external site)](http://blog.23bits.com/2013/11/25/code-with-me-episode-1-solution-setup-and-database-version-control/)
+* [Using Powershell and Insight.Database.Schema to Install Your Database (external site)](http://www.sirchristian.net/blog/2013/11/06/using-powershell-to-install-your-database/)
 
 ## Revision History ##
 * [[Change Log]]
