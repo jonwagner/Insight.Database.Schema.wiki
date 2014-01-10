@@ -1,5 +1,13 @@
 # Change Log #
 
+## v2.1.0 ##
+
+* Added support for [[Optimistic Concurrency]] in Autoprocs.
+
+## v2.0.17 ##
+
+* Fixed autoproc dependency detection when a schema is used.
+
 ## v2.0.16 ##
 
 * Fixed regex hang when parsing certain GRANT statements.

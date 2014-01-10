@@ -36,6 +36,14 @@ Currently Insight will generate the following procedures for you. Let's assume y
 
 Note that when naming procedures Insight changes the table name from plural to singular form (Users -> User) or singular to plural form (User -> Users), depending on whether the operation acts upon one or multiple records.
 
+## Enabling Optimistic Concurrency ##
+
+By default, AutoProcs don't do concurrency checking, but you can enable it by adding the `Optimistic` flag:
+
+	AUTOPROC All,Optimistic tablename
+
+See [[Optimistic Concurrency]] for more details.
+
 ## Generating Some, but not Other AutoProcs ##
 
 If you only want to generate some of the AutoProcs, you can do that too:

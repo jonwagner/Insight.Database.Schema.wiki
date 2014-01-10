@@ -16,6 +16,7 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Loading a SQL Schema]]
 * [[Dealing with Scripted SQL]]
 * [[AutoProcs]]
+* [[Optimistic Concurrency]]
 * [[Installing a Schema]]
 * [[Logging the Results]]
 * [[Upgrading a Schema]]
