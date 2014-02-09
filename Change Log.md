@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.1.2 ##
+
+* Fixed issue with identity columns and table types.
+
 ## v2.1.1 ##
 
 * Fixed Issue #10 - AutoProc Find ThenBy was missing a comma.
