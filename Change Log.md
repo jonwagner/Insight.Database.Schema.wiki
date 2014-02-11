@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.1.3 ##
+
+* Assembly now targets NET40, so it can be used with 4.0 or 4.5.
+
 ## v2.1.2 ##
 
 * Fixed issue with identity columns and table types.
