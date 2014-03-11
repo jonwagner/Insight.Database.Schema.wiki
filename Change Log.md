@@ -1,5 +1,10 @@
 # Change Log #
 
+## v2.2.0 ##
+
+* Finally added full support for objects in SQL schemas.
+* Made it easier to add new types of SQL objects. Add them to the Implementation folder and register in SchemaImpl.cs.
+
 ## v2.1.3 ##
 
 * Assembly now targets NET40, so it can be used with 4.0 or 4.5.
