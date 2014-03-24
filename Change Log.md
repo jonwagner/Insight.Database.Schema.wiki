@@ -1,5 +1,16 @@
 # Change Log #
 
+## v2.3.0 ##
+
+* Fixed issues around SQL Schema support. There is a small internal change to the registry table.
+	* When switching to this version, your next upgrade may take a little longer to install.
+	* **Please be sure to backup your data before running an install with this version.**
+* Issue #23 - when converting a column from NULL to NOT NULL, if you add a default to the column, Insight will automatically convert null values to the new default value.
+
+## v2.2.1 ##
+
+* Issue #21 - autoprocs now output all readonly/computed columns.
+
 ## v2.2.0 ##
 
 * Finally added full support for objects in SQL schemas.
