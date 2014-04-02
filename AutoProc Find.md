@@ -40,7 +40,12 @@ You can take the top records by passing in the @Top parameter.
 	EXEC FindBeer @Top=5, @Name='%IPA%', @NameOperator='LIKE'
 
 ## Skipping/Paging ##
-If you are SQL Server 2012, You can skip records and implement paging really easily:
+If you are on SQL Server 2012, You can skip records and implement paging really easily:
 
 	EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE'
 
+## Total Rows ##
+If you are paging, and you want to return the total number of rows, just add a NON-NULL @TotalRows parameter, and Find will return that as well.
+
+	DECLARE @TotalRows[int] = 0
+	EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE', @TotalRows=@TotalRows OUTPUT

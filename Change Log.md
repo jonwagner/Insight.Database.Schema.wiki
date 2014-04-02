@@ -1,6 +1,11 @@
 # Change Log #
 
-## v2.3.0 ##
+## v2.2.3 ##
+
+* AutoProc Find now supports a TotalRows OUTPUT Parameter for paging. If you pass in a non-null TotalRows (e.g. 0), then Find will return the total number of matching rows.
+* Small fixes for optimistic autoprocs. Timestamp columns were causing issues.
+
+## v2.2.2 ##
 
 * Fixed issues around SQL Schema support. There is a small internal change to the registry table.
 	* When switching to this version, your next upgrade may take a little longer to install.
