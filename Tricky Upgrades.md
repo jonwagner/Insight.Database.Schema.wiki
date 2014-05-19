@@ -6,11 +6,20 @@ Insight can handle most types of schema upgrades automatically, particularly thr
 
 Insight.Database.Schema 2.0 now supports column-level database changes. So adding/dropping/changing a column or constraint should work automatically.
 
-However, if you want to rename a column, you have to do a little bit of work:
+If you want to rename a column, with v2.2.4 and later, you can use the WAS syntax:
 
-For example:
+	CREATE TABLE MyTable (
+		[ID] [int],
+		[RenamedColumn] [int] NOT NULL, -- [RenamedColumn] WAS [OldColumnName]
+	)
 
-	EXEC sp_rename 'Sales.SalesTerritory.TerritoryID', 'TerrID', 'COLUMN'
-	GO
+When Insight detects that `RenamedColumn` is not there, and `OldColumnName` is, it will execute a rename on the column. (Note that it will still rebuild any constraints on the column, because it thinks it has changed.) 
 
-After running this, the column will be renamed. When you run the installer, Insight will detect that the TerrID column is already there and it won't need to make the change.
+If you renamed a column multiple times, you can list multiple old versions and Insight will pick the appropriate one. (Yes, it's possible for you to make a mess of things with this if you go crazy).
+
+	CREATE TABLE MyTable (
+		[ID] [int],
+		[RenamedColumn] [int] NOT NULL,
+		-- [RenamedColumn] WAS [OldColumnName1]
+		-- [RenamedColumn] WAS [OldColumnName2]
+	)

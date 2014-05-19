@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.2.4 ##
+
+* Support for Column Renames with the following syntax in your table definition. `-- [Before] WAS [After]`
+
 ## v2.2.3 ##
 
 * AutoProc Find now supports a TotalRows OUTPUT Parameter for paging. If you pass in a non-null TotalRows (e.g. 0), then Find will return the total number of matching rows.
