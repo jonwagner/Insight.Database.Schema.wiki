@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.2.5 ##
+
+* Fixed Issue #31 - AllowRepair=true skips changed scripts
+
 ## v2.2.4 ##
 
 * Support for Column Renames with the following syntax in your table definition. `-- [Before] WAS [After]`
