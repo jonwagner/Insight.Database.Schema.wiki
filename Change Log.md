@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.2.6 ##
+
+* Fixed an issue where renaming an autoproc would fail because the TVP types were also being renamed.
+
 ## v2.2.5 ##
 
 * Fixed Issue #31 - AllowRepair=true skips changed scripts
