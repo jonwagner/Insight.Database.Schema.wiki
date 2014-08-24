@@ -1,5 +1,9 @@
 # Change Log #
 
+## v2.2.7 ##
+
+* Issue #32 - added support for collation changes in columns.
+
 ## v2.2.6 ##
 
 * Fixed an issue where renaming an autoproc would fail because the TVP types were also being renamed.
