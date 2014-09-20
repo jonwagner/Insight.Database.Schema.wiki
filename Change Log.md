@@ -1,5 +1,10 @@
 # Change Log #
 
+## v2.2.8 ##
+
+* Fixed issue #36 - ordering issue when UpsertMany is returning records.
+* Fixed Singularizer bug with words with s in the middle (Henrik Schnell).
+
 ## v2.2.7 ##
 
 * Issue #32 - added support for collation changes in columns.
