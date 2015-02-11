@@ -34,6 +34,17 @@ BTW - Insight.Database.Schema works REALLY well with [Insight.Database](https://
 * [[Change Log]]
 * [[TODO]]
 
+## Compatibility ##
+
+Insight.Database.Schema was...
+
+* Originally written against SQL Server 2005.
+* Rewritten against SQL Server 2008.
+* Currently developed against SQL Server 2012 and SQL Azure.
+* Probably compatible with SQL Server 2014.
+
+Pull requests for other support will be happily accepted.
+
 ## Advanced & Other Stuff ##
 * [[Supported Schema Objects]]
 * [[Special Schema Object Tags]]
