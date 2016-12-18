@@ -8,12 +8,14 @@ Insight supports installing most types of SQL objects. It groups a set of SQL ob
 
 The first thing you need to do is to create a SchemaObjectCollection. While you are there, add some SQL to it.
 
-	SchemaObjectCollection schema = new SchemaObjectCollection();
-	schema.Add("CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))");
-	schema.Add(@"
-		CREATE PROC InsertBeer (@Name [varchar](128)) AS 
-			INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
-	");
+```c#
+SchemaObjectCollection schema = new SchemaObjectCollection();
+schema.Add("CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))");
+schema.Add(@"
+    CREATE PROC InsertBeer (@Name [varchar](128)) AS 
+        INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
+");
+```
 
 You can use the `Add` method to add any SQL snippet to the collection. Insight will automatically detect the type and handle it appropriately.
 
@@ -21,16 +23,20 @@ You can also use the `Load` method to add a set of SQL snippets to the collectio
 
 So assume you have Beer.sql:
 
-	CREATE PROC InsertBeer (@Name [varchar](128)) AS 
-		INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
-	GO
-	CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))
-	GO
+```sql
+CREATE PROC InsertBeer (@Name [varchar](128)) AS 
+    INSERT INTO Beer (Name) OUTPUT Inserted.ID VALUES (@Name)
+GO
+CREATE TABLE Beer ([ID] [int] IDENTITY, [Name] [varchar](128))
+GO
+```
 
 Then to load that SQL into your collection, you just need:
 
-	SchemaObjectCollection schema = new SchemaObjectCollection();
-	schema.Load("Beer.sql");
+```c#
+SchemaObjectCollection schema = new SchemaObjectCollection();
+schema.Load("Beer.sql");
+```
 
 You can also store your SQL as Embedded Resource files in your executable. Follow these steps in Visual Studio:
 
@@ -40,13 +46,17 @@ You can also store your SQL as Embedded Resource files in your executable. Follo
 
 Then you can load Beer.sql (and any other *.sql Embedded Resources) with a single line:
 
-	SchemaObjectCollection schema = new SchemaObjectCollection();
-	schema.Load(System.Reflection.Assembly.GetExecutingAssembly());
+```c#
+SchemaObjectCollection schema = new SchemaObjectCollection();
+schema.Load(System.Reflection.Assembly.GetExecutingAssembly());
+```
 
 Now you have a SchemaObjectCollection of Schema Objects.
 
 There is also an option to filter the embedded resources:
 
-	schema.Load(
-		System.Reflection.Assembly.GetExecutingAssembly(), 
-		resourceName => resourceName.StartsWith("MyProject.Schema1"));
+```c#
+schema.Load(
+    System.Reflection.Assembly.GetExecutingAssembly(), 
+    resourceName => resourceName.StartsWith("MyProject.Schema1"));
+```
