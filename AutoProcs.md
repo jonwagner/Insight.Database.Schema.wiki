@@ -8,13 +8,17 @@ When your table changes or the primary key changes, the AutoProcs are automatica
 
 In its simplest form:
 
-	AUTOPROC All tablename
-	GO
+```sql
+AUTOPROC All tablename
+GO
+```
 
 Note that you can also put this in a SQL comment so your scripts are still valid SQL (although SQL server will ignore them of course):
 
-	-- AUTOPROC All tablename
-	GO
+```sql
+-- AUTOPROC All tablename
+GO
+```
 
 ## Types of AutoProcs ##
 
@@ -40,7 +44,9 @@ Note that when naming procedures Insight changes the table name from plural to s
 
 By default, AutoProcs don't do concurrency checking, but you can enable it by adding the `Optimistic` flag:
 
-	AUTOPROC All,Optimistic tablename
+```sql
+AUTOPROC All,Optimistic tablename
+```
 
 See [[Optimistic Concurrency]] for more details.
 
@@ -48,10 +54,12 @@ See [[Optimistic Concurrency]] for more details.
 
 If you only want to generate some of the AutoProcs, you can do that too:
 
-	AUTOPROC Select tablename
-	GO
-	AUTOPROC Insert tablename
-	GO
+```sql
+AUTOPROC Select tablename
+GO
+AUTOPROC Insert tablename
+GO
+```
 
 Note that these need to be in separate GO sections.
 
@@ -59,10 +67,12 @@ Note that these need to be in separate GO sections.
 
 If you don't like the names that Insight generates, you can specify the names manually:
 
-	AUTOPROC Select Beer Name=Beer_SelectOne
-	GO
-	AUTOPROC Insert Beer Name=Beer_Insert
-	GO
+```sql
+AUTOPROC Select Beer Name=Beer_SelectOne
+GO
+AUTOPROC Insert Beer Name=Beer_Insert
+GO
+```
 
 You can also use templates for names. This is handy if you want to rename all of the procedures.
 
@@ -72,31 +82,41 @@ You can also use templates for names. This is handy if you want to rename all of
 
 So to rename all of the Beer procs to Beer_Select, Beer_Insert, etc.:
 
-	AUTOPROC All Beer Name={1}_{0}
-	GO
+```sql
+AUTOPROC All Beer Name={1}_{0}
+GO
+```
 
 Note that if you get wishy-washy on the names, Insight might forget to drop the procs with old names. We'll work on that if people come across it.
 
 ## Overriding the Singular Form ##
 If the AutoProc guesses the singular form of your table wrong, you can override that:
 
-	AUTOPROC All Foo Single=Fo
+```sql
+AUTOPROC All Foo Single=Fo
+```
 
 Yes, the singular form of 'Foo' is 'Fo'.
 
 ## Overriding the Plural Form ##
 If the AutoProc guesses the plural form of your table wrong, you can override that:
 
-	AUTOPROC All Foo Plural=Fot
+```sql
+AUTOPROC All Foo Plural=Fot
+```
 
 Yes, the plural form of 'Foo' is 'Fot'.
 
 ## Execute as Owner ##
 Some of the AutoProcs (e.g. Find) use dynamic SQL to execute the commands. Your security model may require that these procs execute as the owner of the procedure. If you want to enable that, use the ExecuteAsOwner=true option
 
-	AUTOPROC All [Beer] ExecuteAsOwner=true
+```sql
+AUTOPROC All [Beer] ExecuteAsOwner=true
+```
 
 ## Official Syntax for AutoProcs ##
 If you use multiple options, they must be in the following order:
 
-	AUTOPROC [TypeEnum] [TableName] [Name=name] [Single=name] [Plural=name] [ExecuteAsOwner=true]
+```sql
+AUTOPROC [TypeEnum] [TableName] [Name=name] [Single=name] [Plural=name] [ExecuteAsOwner=true]
+```
