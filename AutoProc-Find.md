@@ -15,7 +15,9 @@ So just let Insight handle it for you. It will automatically regenerate the proc
 ## Operators ##
 By default, find uses exact matches for columns. So if you specify Name, you get Name=@Name. You can change the operator for a column by using the @ColumnOperator parameters:
 
-	EXEC FindBeer @OriginalGravity=0.06, @OriginalGravityOperator='>'
+```sql
+EXEC FindBeer @OriginalGravity=0.06, @OriginalGravityOperator='>'
+```
 
 Find supports the following operators:
 
@@ -26,7 +28,9 @@ Find supports the following operators:
 ## Sorting ##
 Use the OrderBy and ThenBy parameters to order your result set.
 
-	EXEC FindBeer @Name='%IPA%, @NameOperator='LIKE', @Top=5, @OrderBy='[OriginalGravity] DESC, @ThenBy='[Flavor]'
+```sql
+EXEC FindBeer @Name='%IPA%, @NameOperator='LIKE', @Top=5, @OrderBy='[OriginalGravity] DESC, @ThenBy='[Flavor]'
+```
 
 Notes:
 
@@ -37,15 +41,21 @@ Notes:
 ## TOP ##
 You can take the top records by passing in the @Top parameter.
 
-	EXEC FindBeer @Top=5, @Name='%IPA%', @NameOperator='LIKE'
+```sql
+EXEC FindBeer @Top=5, @Name='%IPA%', @NameOperator='LIKE'
+```
 
 ## Skipping/Paging ##
 If you are on SQL Server 2012, You can skip records and implement paging really easily:
 
-	EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE'
+```sql
+EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE'
+```
 
 ## Total Rows ##
 If you are paging, and you want to return the total number of rows, just add a NON-NULL @TotalRows parameter, and Find will return that as well.
 
-	DECLARE @TotalRows[int] = 0
-	EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE', @TotalRows=@TotalRows OUTPUT
+```sql
+DECLARE @TotalRows[int] = 0
+EXEC FindBeer @Top=5, @Skip=25, @Name='%IPA%', @NameOperator='LIKE', @TotalRows=@TotalRows OUTPUT
+```
