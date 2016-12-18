@@ -4,18 +4,24 @@
 
 Make sure that the database you want exists. You can skip this step if you know your database is already there.
 
-	SchemaInstaller.CreateDatabase(connectionString);
+```c#
+SchemaInstaller.CreateDatabase(connectionString);
+```
 
 ## Load a Schema ##
 
 Load your schema from a file:
 
-	SchemaObjectCollection schema = new SchemaObjectCollection();
-	schema.Load("Beer.sql");
+```c#
+SchemaObjectCollection schema = new SchemaObjectCollection();
+schema.Load("Beer.sql");
+```
 
 You can also embed your SQL into your assembly, then load the SQL from the assembly resources:
 
-	schema.Load(Assembly.GetExecutingAssembly());
+```c#
+schema.Load(Assembly.GetExecutingAssembly());
+```
 
 ## Creating an installer ##
 
@@ -23,24 +29,32 @@ Once you have a populated SchemaObjectCollection, you are ready to install your 
 
 First, get a SchemaInstaller and give it a connection string to the server you want to connect to.
 
-	using (SqlConnection connection = new SqlConnection("Database=.;Initial Catalog=InsightTest;Integrated Security=true"))
-	{
-		connection.Open();
-		SchemaInstaller installer = new SchemaInstaller(connection);
+```c#
+using (SqlConnection connection = new SqlConnection("Database=.;Initial Catalog=InsightTest;Integrated Security=true"))
+{
+    connection.Open();
+    SchemaInstaller installer = new SchemaInstaller(connection);
+
+    // Follows below
+```
 
 ## Installing the Schema ##
 
 One line to do this:
 
-		installer.Install("BeerGarten", schema);
+```c#
+    installer.Install("BeerGarten", schema);
 
-	}
+}
+```
 
 This will install the objects. If the schema collection "BeerGarten" was already created, then Insight will calculate the differences and apply the changes to the database.
 
 You can uninstall a schema by referencing the name:
 
-	installer.Uninstall("BeerGarten");
+```c#
+installer.Uninstall("BeerGarten");
+```
 
 ## Multiple Schema Collections ##
 
@@ -55,5 +69,7 @@ If you touch one of the dependencies, Insight will automatically script the depe
 
 If your upgrade takes a while, you may want to increase the CommandTimeout on the SchemaInstaller. It defaults to 30 seconds per command, but yours may take longer:
 
-	SchemaInstaller installer = new SchemaInstaller(connection);
-	installer.CommandTimeout = 60 * 60	// 1 hour = 60 minutes * 60 seconds
+```c#
+SchemaInstaller installer = new SchemaInstaller(connection);
+installer.CommandTimeout = 60 * 60	// 1 hour = 60 minutes * 60 seconds
+```
