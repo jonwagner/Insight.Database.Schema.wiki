@@ -31,8 +31,12 @@ So if you do a SELECT *, the columns may not be in the order you expect. This is
 
 For example, this is probably bad:
 
-	INSERT INTO Foo SELECT * FROM Goo
+```sql
+INSERT INTO Foo SELECT * FROM Goo
+```
 
 You should always use a column list for this:
 
-	INSERT INTO Foo (Col1, Col2) SELECT Col1, Col2 FROM Goo
+```sql
+INSERT INTO Foo (Col1, Col2) SELECT Col1, Col2 FROM Goo
+```
