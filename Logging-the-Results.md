@@ -10,7 +10,9 @@ If you are writing a setup program (and you probably are), you might want to log
 
 The easiest way to log the output is to create a SchemaEventConsoleLogger and attach it to your installer. This will log the activity to Console.Out.
 
-	new SchemaEventConsoleLogger().Attach(installer);
+```c#
+new SchemaEventConsoleLogger().Attach(installer);
+```
 
 If you want to log to something else, derive a class from SchemaEventLogger and override the `LogSchemaChange` method.
 
