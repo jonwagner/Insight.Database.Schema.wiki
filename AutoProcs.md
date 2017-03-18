@@ -36,9 +36,9 @@ Currently Insight will generate the following procedures for you. Let's assume y
 	DeleteUsers - deletes all records given a list of keys
 	UserIdTable - the User-Defined table type used for SelectPlural and DeletePlural
 	UserTable - the User-Defined table type used for InsertPlural, UpdatePlural and UpsertPlural
-	Find - returns all records matching a set of criteria. See [AutoProc Find].
+	Find - returns all records matching a set of criteria. 
 
-Note that when naming procedures Insight changes the table name from plural to singular form (Users -> User) or singular to plural form (User -> Users), depending on whether the operation acts upon one or multiple records.
+Note that when naming procedures Insight changes the table name from plural to singular form (Users -> User) or singular to plural form (User -> Users), depending on whether the operation acts upon one or multiple records. Note that See [[AutoProc Find]] has more details specific to Find.
 
 ## Enabling Optimistic Concurrency ##
 
